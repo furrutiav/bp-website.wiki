@@ -1,0 +1,1 @@
+Un problema de Bongard (BP) es uno de reconocimiento visual de patrones, donde se muestran dos conjuntos de 6 celdas, que llamaremos E_LEFT y E_RIGHT. La idea es encontrar en las celdas de E_LEFT el patrón que no se encuentra presente en las celdas de E_RIGHT. 
