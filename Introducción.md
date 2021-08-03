@@ -15,7 +15,7 @@ La idea es encontrar en las celdas de E_LEFT el patrón que no se encuentra pres
 <details>
   <summary>Solución BP003</summary>
   
-  >Solución: Figuras en la izquierda no están coloreadas, a la derecha sí
+  >Figuras en la izquierda no están coloreadas, a la derecha sí
   
 </details>
 
@@ -24,10 +24,10 @@ La idea es encontrar en las celdas de E_LEFT el patrón que no se encuentra pres
 <details>
   <summary>Solución BP003</summary>
   
-  >Solución: Figuras en la izquierda son convexas, a la derecha son no
+  >Figuras en la izquierda son convexas, a la derecha son no
   
 </details>
 
-Más detalles sobre las reglas para que un problema califique como BP están disponibles [aquí.](http://www.foundalis.com/res/invalBP.html).
+Más detalles sobre las reglas para que un problema califique como BP están disponibles [aquí.](http://www.foundalis.com/res/invalBP.html)
 
 En el índice de Foundalis hay más de 394 problemas de dificultad creciente, con patrones difíciles de encontrar. En este repositorio se implementa nuestro modelo para la resolución automática de varios de estos problemas a través de técnicas de Machine Learning. 
