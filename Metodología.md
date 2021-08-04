@@ -13,7 +13,7 @@ En adelante se detallará las maneras en que lidiamos con estos problemas.
 
 Para lograr una validación aceptable, se decide como estrategia de cross-validation leave 2-out estratificado, es decir, se elige un elemento de cada clase para crear el conjunto de test, y se evalúa si el clasificador predice ambos correctamente, retornando un score binario.
 
-[TODO: Poner esquema acá]
+<img src="https://github.com/furrutiav/bp-website/blob/master/bp_images/dibujo-l2o.png" alt="TODO: Poner esquema acá" width="500"/>
 
 El score final del modelo es el promedio de los scores para los 36 clasificadores generados. En particular, un BP se considera resuelto solamente si cada una de estas combinaciones logró predicciones perfectas. Este criterio estricto minimiza el riesgo que las predicciones correctas sean azarosas.
 
