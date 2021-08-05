@@ -19,7 +19,7 @@ El score final del modelo es el promedio de los scores para los 36 clasificadore
 
 Sin embargo, uno puede notar que este criterio puede ser innecesariamente estricto, ya que al considerar un BP con 10 de sus celdas (como el train set lo hace), puede que otra solución aparezca además de la original, tal como se vé en el siguiente ejemplo:
 
-<img src="https://github.com/furrutiav/bp-website/blob/master/bp_images/dibujo_debilidad_l2o.png" alt="Contraejemplo" width="500"/>
+<img src="https://github.com/furrutiav/bp-website/blob/master/bp_images/dibujo_debilidad_l2o.jpg" alt="Contraejemplo" width="500"/>
 
 Una solución del problema completa es que las figuras de la izquierda son polígonos, y en la derecha no. Sin embargo, si eliminamos el rectángulo (como lo hace nuestro clasificador en la validación), entonces se genera otra solución: Las figuras de la izquierda son triángulos, y en la derecha no. 
 
