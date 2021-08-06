@@ -87,7 +87,7 @@ Tal como lo dice su nombre, permite cuantificar la inclinación (del segmento).
 
 Se define `(x, y)` por el centro en cada eje, donde `x = M_10/M_00` e `y = M_01/M_00`.
 
-Este se interpreta como el centro de masa del segmento.
+Este se interpreta como el centro de masa de la imagen.
 
 ### Centralidad
 
