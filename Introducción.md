@@ -24,20 +24,20 @@ La idea es encontrar en las celdas de E_LEFT un patrón común que no cumpla nin
 
 >![BP004](http://www.foundalis.com/res/bps/bongard/p004.gif)
 <details>
-  <summary>Solución BP003</summary>
+  <summary>Solución BP004</summary>
   
   >Figuras en la izquierda son convexas, a la derecha son no
   
 </details>
 
-Más detalles sobre las reglas para que un problema califique como BP están disponibles 
+En el índice de Foundalis hay más de 394 problemas de dificultad creciente, con patrones difíciles de encontrar.
 
 ## Validez de un BP
 
 No toda imagen de 12 celdas califica como un BP, existen ciertas reglas al respecto, las cuales resumo de las [sugerencias de Foundalis](http://www.foundalis.com/res/invalBP.html): 
 
+* La regla no puede depender de una [Verdad vacua](https://es.wikipedia.org/wiki/Verdad_vacua) o de [Introducción de la disyunción](https://es.wikipedia.org/wiki/Introducci%C3%B3n_de_la_disyunci%C3%B3n). Esto es para evitar soluciones que puedan ser triviales
 * La regla que describe las 6 celdas de un lado no puede utilizar la posición de las celdas, solamente en su contenido. En particular, cualquier reordenamiento de las celdas de un lado preserva la solución del BP. 
 * Un BP se trata de propiedades geométricas y topológicas de los pixeles. En particular, una inteligencia que resuelva estos problemas no debe requerir conocimientos específicos de humanos, tales como culturales.
-* La regla no puede depender de una [Introducción de la disyunción](https://es.wikipedia.org/wiki/Verdad_vacua) o de [Verdad vacua](https://es.wikipedia.org/wiki/Introducci%C3%B3n_de_la_disyunci%C3%B3n)
 
-En el índice de Foundalis hay más de 394 problemas de dificultad creciente, con patrones difíciles de encontrar. En este repositorio se implementa nuestro modelo para la resolución automática de varios de estos problemas a través de técnicas de Machine Learning. 
+Estas últimas dos consideraciones ayudan a plantear esto como un problema de Machine Learning, como se realizará en la sección de metodología, y cuyos algoritmos se implementan en este repositorio.
