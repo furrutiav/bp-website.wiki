@@ -40,4 +40,6 @@ No toda imagen de 12 celdas califica como un BP, existen ciertas reglas al respe
 * La regla que describe las 6 celdas de un lado no puede utilizar la posición de las celdas, solamente en su contenido. En particular, cualquier reordenamiento de las celdas de un lado preserva la solución del BP. 
 * Un BP se trata de propiedades geométricas y topológicas de los pixeles. En particular, una inteligencia que resuelva estos problemas no debe requerir conocimientos específicos de humanos, tales como culturales.
 
+Más ejemplos de para esto están en la [Enciclopedia de BP](https://www.oebp.org/invalid.php)
+
 Estas últimas dos consideraciones ayudan a plantear esto como un problema de Machine Learning, como se realizará en la sección de metodología, y cuyos algoritmos se implementan en este repositorio.
