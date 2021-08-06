@@ -1,5 +1,5 @@
 ## Recursos para problemas
-* [Índice de problemas](http://www.foundalis.com/res/bps/bpidx.htm): Esta página demasiados recursos de los BP en general
+* [Índice de problemas](http://www.foundalis.com/res/bps/bpidx.htm): Esta página tiene muchos recursos de los BP en general
 * [Enciclopedia de problemas](https://www.oebp.org/)
 * [232 problemas descargables](https://github.com/fargonauts/bongard-problems)
 
