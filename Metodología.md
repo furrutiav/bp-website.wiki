@@ -38,7 +38,71 @@ Se construye manualmente un conjunto de atributos _A_ donde cada atributo es una
 
 ## Primitivas
 ## Atributos con formula
-### Proporción entre areas
-Se define `rho_A` como la razon entre el area dentro del contorno `A_Gamma` y el area de la envoltura convexa `A_C`.
 
-Este atributo permite medir la convexidad de un segmento.
+[mostrar ejemplos para cada atributo]
+
+### Proporción entre areas
+Se define `rho_A` como la razon entre el area dentro del contorno (`A_Gamma`) y el area de la envoltura convexa (`A_C`).
+
+Este atributo permite cuantificar la convexidad de un segmento.
+
+
+### Proporción entre perimetros
+Analogamente, se denota por `rho_P` a la razón entre el perimetro del contorno (`P_Gamma`) y el perimetro de la envoltura convexa (`P_C`).
+
+Este atributo permite cuantificar la suavidad del contorno de un segmento.
+
+### Circularidad del contorno
+Su formula se puede encontrar en [Circularity index](https://doi.org/10.1016/j.patcog.2006.10.020)
+
+Tal como lo dice su nombre, permite cuantificar la circularidad del contorno. En particular, cuan circular es el segmento.
+
+### Circularidad de la envoltura convexa
+
+Esta vez, permite cuantificar la circularidad de la envoltura convexa. Se puede interpretar como la circularidad global del segmento.
+
+### Elipticidad
+
+Su formula se puede encontrar en [Shape ellipticity from Hu moment invariants](https://doi.org/10.1016/j.amc.2013.10.062).
+
+Este atributo evalua cuanto difiere un segmento de una elipse.
+
+### Excentricidad
+
+Se determina por `sqrt(1-L2/L1)`, donde L1 y L2 son los valores propios de la matriz de convarianza (del segmento).
+
+La excentricidad mide como es de alargado un segmento.
+
+### Orientación
+
+Se define por `Theta = 1/2 arctan(2 mu_11 / (mu_20 - mu_02)`
+
+### Inclinación
+
+Se define `I` como la razón entre los momentos `nu_20` y `nu_02`
+
+Tal como lo dice su nombre, permite cuantificar la inclinación (del segmento).
+
+### Centroide
+
+Se define `(x, y)` por el centro en cada eje, donde `x = M_10/M_00` e `y = M_01/M_00`.
+
+Este se interpreta como el centro de masa del segmento.
+
+### Centralidad
+
+Se caracteriza por los momentos `(nu_12, nu_21)`, donde la tupla denota la centralidad del segmento en cada eje.
+
+### Asimetría
+
+Se caracteriza por los momentos `(nu_30, nu_03)`, donde la tupla denota la asimetría del segmento en cada eje.
+
+### Cantidad de puntos en la envoltura convexa
+
+Se determinar por el cardinal del conjunto de puntos que definen la envoltura convexa del segmento.
+
+### Normalización de una primitiva
+
+Para una primitiva `p`, se deterimina normalizando a `p` por la masa (`m`) del segmento.
+
+Un atributo de este tipo permite dejar una primitiva invariante bajo escalamiento.
