@@ -30,3 +30,15 @@ Por esto, se proponen otras nociones de resolución alternativas no implementada
 * Determinar que los 12 datos sean linealmente separables. 
 
 # TODO: Diseño de atributos
+...
+
+Se construye manualmente un conjunto de atributos _A_ donde cada atributo es una función que recibe un segmento y entrega un valor numérico.
+
+<img src="https://github.com/furrutiav/bp-website/blob/master/bp_images/dibujo-rep.png" alt="TODO: Poner esquema acá" width="500"/>
+
+## Primitivas
+## Atributos con formula
+### Proporción entre areas
+Se define `rho_A` como la razon entre el area dentro del contorno `A_Gamma` y el area de la envoltura convexa `A_C`.
+
+Este atributo permite medir la convexidad de un segmento.
