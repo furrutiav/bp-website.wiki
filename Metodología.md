@@ -118,6 +118,6 @@ Se determinar por el cardinal del conjunto de puntos que definen la envoltura co
 ### Normalización de una primitiva
 Para una primitiva `p`, se deterimina normalizando a `p` por la masa (`m`) del segmento.
 
-Un atributo de este tipo permite dejar una primitiva invariante bajo escalamiento.
+Por ejemplo, para el perimetro del contorno normalizado.
 
 <img src="https://github.com/furrutiav/bp-website/blob/master/bp_images/ex-perimetro-normalizado.png" width="250" />
