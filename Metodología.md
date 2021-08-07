@@ -46,63 +46,78 @@ Se define `rho_A` como la razon entre el area dentro del contorno (`A_Gamma`) y 
 
 Este atributo permite cuantificar la convexidad de un segmento.
 
+<img src="https://github.com/furrutiav/bp-website/blob/master/bp_images/ex-proporcion-areas.png" width="250" />
 
 ### Proporción entre perimetros
 Analogamente, se denota por `rho_P` a la razón entre el perimetro del contorno (`P_Gamma`) y el perimetro de la envoltura convexa (`P_C`).
 
 Este atributo permite cuantificar la suavidad del contorno de un segmento.
 
+<img src="https://github.com/furrutiav/bp-website/blob/master/bp_images/ex-proporcion-perimetros.png" width="250" />
+
 ### Circularidad del contorno
 Su formula se puede encontrar en [Circularity index](https://doi.org/10.1016/j.patcog.2006.10.020)
 
 Tal como lo dice su nombre, permite cuantificar la circularidad del contorno. En particular, cuan circular es el segmento.
 
-### Circularidad de la envoltura convexa
+<img src="https://github.com/furrutiav/bp-website/blob/master/bp_images/ex-circularidad-contorno.png" width="250" />
 
+### Circularidad de la envoltura convexa
 Esta vez, permite cuantificar la circularidad de la envoltura convexa. Se puede interpretar como la circularidad global del segmento.
 
-### Elipticidad
+<img src="https://github.com/furrutiav/bp-website/blob/master/bp_images/ex-circularidad-envoltura-convexa.png" width="250" />
 
+### Elipticidad
 Su formula se puede encontrar en [Shape ellipticity from Hu moment invariants](https://doi.org/10.1016/j.amc.2013.10.062).
 
 Este atributo evalua cuanto difiere un segmento de una elipse.
 
-### Excentricidad
+<img src="https://github.com/furrutiav/bp-website/blob/master/bp_images/ex-elipticidad.png" width="250" />
 
+### Excentricidad
 Se determina por `sqrt(1-L2/L1)`, donde L1 y L2 son los valores propios de la matriz de convarianza (del segmento).
 
 La excentricidad mide como es de alargado un segmento.
 
-### Orientación
+<img src="https://github.com/furrutiav/bp-website/blob/master/bp_images/ex-excentricidad.png" width="250" />
 
+### Orientación
 Se define por `Theta = 1/2 arctan(2 mu_11 / (mu_20 - mu_02)`
 
-### Inclinación
+<img src="https://github.com/furrutiav/bp-website/blob/master/bp_images/ex-orientacion.png" width="250" />
 
+### Inclinación
 Se define `I` como la razón entre los momentos `nu_20` y `nu_02`
 
 Tal como lo dice su nombre, permite cuantificar la inclinación (del segmento).
 
-### Centroide
+<img src="https://github.com/furrutiav/bp-website/blob/master/bp_images/ex-inclinacion.png" width="250" />
 
+### Centroide
 Se define `(x, y)` por el centro en cada eje, donde `x = M_10/M_00` e `y = M_01/M_00`.
 
 Este se interpreta como el centro de masa de la imagen.
 
-### Centralidad
+<img src="https://github.com/furrutiav/bp-website/blob/master/bp_images/ex-centroide.png" width="250" />
 
+### Centralidad
 Se caracteriza por los momentos `(nu_12, nu_21)`, donde la tupla denota la centralidad del segmento en cada eje.
 
-### Asimetría
+<img src="https://github.com/furrutiav/bp-website/blob/master/bp_images/ex-centralidad.png" width="250" />
 
+### Asimetría
 Se caracteriza por los momentos `(nu_30, nu_03)`, donde la tupla denota la asimetría del segmento en cada eje.
 
-### Cantidad de puntos en la envoltura convexa
+<img src="https://github.com/furrutiav/bp-website/blob/master/bp_images/ex-asimetria.png" width="250" />
 
+### Cantidad de puntos en la envoltura convexa
 Se determinar por el cardinal del conjunto de puntos que definen la envoltura convexa del segmento.
 
-### Normalización de una primitiva
+<img src="https://github.com/furrutiav/bp-website/blob/master/bp_images/ex-cardinal-envoltura-convexa.png" width="250" />
 
+### Normalización de una primitiva
 Para una primitiva `p`, se deterimina normalizando a `p` por la masa (`m`) del segmento.
 
 Un atributo de este tipo permite dejar una primitiva invariante bajo escalamiento.
+
+<img src="https://github.com/furrutiav/bp-website/blob/master/bp_images/ex-perimetro-normalizado.png" width="250" />
