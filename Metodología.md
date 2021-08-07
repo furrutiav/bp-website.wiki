@@ -101,12 +101,12 @@ Este se interpreta como el centro de masa de la imagen.
 <img src="https://github.com/furrutiav/bp-website/blob/master/bp_images/ex-centroide.png" width="250" />
 
 ### Centralidad
-Se caracteriza por los momentos `(nu_12, nu_21)`, donde la tupla denota la centralidad del segmento en cada eje.
+Se caracteriza por los momentos `(nu_12, nu_21)`, donde el par indica la centralidad del segmento en cada eje.
 
 <img src="https://github.com/furrutiav/bp-website/blob/master/bp_images/ex-centralidad.png" width="250" />
 
 ### Asimetría
-Se caracteriza por los momentos `(nu_30, nu_03)`, donde la tupla denota la asimetría del segmento en cada eje.
+Se caracteriza por los momentos `(nu_30, nu_03)`, donde el par indica la asimetría del segmento en cada eje.
 
 <img src="https://github.com/furrutiav/bp-website/blob/master/bp_images/ex-asimetria.png" width="250" />
 
