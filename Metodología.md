@@ -89,7 +89,7 @@ Se define por `Theta = 1/2 arctan(2 mu_11 / (mu_20 - mu_02)`
 ### Inclinación
 Se define `I` como la razón entre los momentos `nu_20` y `nu_02`
 
-Tal como lo dice su nombre, permite cuantificar la inclinación (del segmento).
+Con alguno experimentos encontramos que este atributo permite cuantificar la inclinación (del segmento).
 
 <img src="https://github.com/furrutiav/bp-website/blob/master/bp_images/ex-inclinacion.png" width="250" />
 
