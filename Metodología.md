@@ -29,6 +29,12 @@ Por esto, se proponen otras nociones de resolución alternativas no implementada
 * Lograr un Out-of-bag score dado por un clasificador Bagging sobre algún umbral fijo. 
 * Determinar que los 12 datos sean linealmente separables. 
 
+# Clases de BP
+Para enfrentar los desafíos mencionados, se separan los BP en dos clases, pues estos tendrán distintos diseño de atributos.
+
+* BP clase 0: cada celda se compone de a lo mas un segmento.
+* BP clase 1: no es clase 0.
+
 # TODO: Diseño de atributos
 ...
 
