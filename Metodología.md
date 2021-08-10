@@ -42,10 +42,23 @@ Se construye manualmente un conjunto de atributos _A_ donde cada atributo es una
 
 <img src="https://github.com/furrutiav/bp-website/blob/master/bp_images/dibujo-rep.png" alt="TODO: Poner esquema acá" width="500"/>
 
-## Primitivas
+## Primitiva
+
+Para generar el vector de atributos de una celda, se utiliza la libreria de procesamiento de imagenes [OpenCV](https://docs.opencv.org/2.4/modules/imgproc/doc/structural_analysis_and_shape_descriptors.html). Las primitivas para calcular los atribtuos son:
+
+* `m`: Cantidad de puntos en la imagen (o pixeles activos).
+* `A_Gamma`: Area dentro del contorno.
+* `A_C`: Area dentro de la envolura convexa.
+* `P_Gamma`: Perimetro del contorno.
+* `P_C`: Perimetro de la envoltura convexa.
+* `{M_ij}`: Momentos de la imagen.
+* `{mu_ij}`: Momentos invariantes bajo traslacion.
+* `{nu_ij}`: Momentos invariantes bajo ponderacion y traslacion.
+* `{H_ij}`: Momentos de Hu, [(Hu, 1962)](https://ieeexplore.ieee.org/document/1057692). (Momentos invariantes bajo rotacion, ponderacion y traslacion).
+
 ## Atributos con formula
 
-[mostrar ejemplos para cada atributo]
+Aquellos atributos que requieren formula o son primitivas que se le aplican transformaciones, son especificados en lo que sigue:
 
 ### Proporción entre areas
 Se define `rho_A` como la razon entre el area dentro del contorno (`A_Gamma`) y el area de la envoltura convexa (`A_C`).
@@ -122,7 +135,7 @@ Se determinar por el cardinal del conjunto de puntos que definen la envoltura co
 <img src="https://github.com/furrutiav/bp-website/blob/master/bp_images/ex-cardinal-envoltura-convexa.png" width="250" />
 
 ### Normalización de una primitiva
-Para una primitiva `p`, se deterimina normalizando a `p` por la masa (`m`) del segmento.
+Para una primitiva `p`, se determina normalizando a `p` por la masa (`m`) del segmento.
 
 Por ejemplo, para el perimetro del contorno normalizado.
 
