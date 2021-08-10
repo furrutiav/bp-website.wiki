@@ -31,7 +31,8 @@ Por esto, se proponen otras nociones de resolución alternativas no implementada
 
 # TODO: Diseño de atributos
 ## Preliminar
-[notacion]
+<img src="https://github.com/furrutiav/bp-website/blob/master/bp_images/dibujo-pre.png" alt="TODO: Poner esquema acá" width="600"/>
+
 ## Clases de BP
 Para enfrentar los desafíos mencionados, se separan los BP en dos clases, pues estos tendrán distintos diseño de atributos.
 
@@ -86,7 +87,7 @@ Se construye manualmente un conjunto de atributos _A_ donde cada atributo es una
 
 <img src="https://github.com/furrutiav/bp-website/blob/master/bp_images/dibujo-rep.png" alt="TODO: Poner esquema acá" width="500"/>
 
-## Primitiva
+## Primitivas
 
 Para generar el vector de atributos de una celda, se utiliza la libreria de procesamiento de imagenes [OpenCV](https://docs.opencv.org/2.4/modules/imgproc/doc/structural_analysis_and_shape_descriptors.html). Las primitivas para calcular los atribtuos son:
 
