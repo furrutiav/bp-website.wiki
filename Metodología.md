@@ -38,9 +38,9 @@ Para enfrentar los desafíos mencionados, se separan los BP en dos clases, pues 
 * BP clase 0: cada celda se compone de a lo mas un segmento.
 * BP clase 1: no es clase 0.
 
-Los BP clase 1, ademas de ver propiedades topologicas del segmento, su solucion utiliza relaciones entre figuras (verifican relaciones de colinealidad, posicion relativa, contencion, numerosidad), es por ello que la codificacion de cada BP debe de ser distinta.
+Los BP clase 1, ademas de ver propiedades topologicas de cada segmento, su solucion utiliza relaciones entre figuras (como colinealidad, posicion relativa, contencion, numerosidad), es por ello que la codificacion de cada BP debe de ser distinta.
 
-La clase 0 puede ser dividida en dos grupos, donde a uno de ellos llamaremos especiales. Se dira que un BP es clase 0 especial si la solucion requiere distinguir mas de una figura sobre el unico segmento.
+La clase 0 puede ser dividida en dos grupos, donde a uno de ellos llamaremos especiales. Se dira que un BP es clase 0 especial si la solucion requiere distinguir elementos sobre el unico segmento.
 
 La clase 1 es una familia mas diversa de problemas, es por esto que se dedicara a resolver una subclase de esta relacionado con numerosidad, i.e. que se responde con preguntas de cantidad de segmentos de una determinada forma. 
 
