@@ -186,6 +186,10 @@ Por ejemplo, para el perimetro del contorno normalizado.
 
 <img src="https://github.com/furrutiav/bp-website/blob/master/bp_images/ex-perimetro-normalizado.png" width="250" />
 
+## BP Clase 1
+
+<img src="https://github.com/furrutiav/bp-website/blob/master/bp_images/dibujo-rep-1.png" alt="TODO: Poner esquema acá" width="500"/>
+
 # TODO: Seleccion de atributos
 
 <img src="https://github.com/furrutiav/bp-website/blob/master/bp_images/dibujo-esquema.png" width="800" />
