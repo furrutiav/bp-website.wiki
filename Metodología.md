@@ -83,9 +83,6 @@ Ejemplo de BP Clase 1 (no numerosidad):
 
 
 ## BP Clase 0
-Se construye manualmente un conjunto de atributos _A_ donde cada atributo es una función que recibe un segmento y entrega un valor numérico.
-
-<img src="https://github.com/furrutiav/bp-website/blob/master/bp_images/dibujo-rep.png" alt="TODO: Poner esquema acá" width="500"/>
 
 ## Primitivas
 
@@ -186,6 +183,36 @@ Por ejemplo, para el perimetro del contorno normalizado.
 
 <img src="https://github.com/furrutiav/bp-website/blob/master/bp_images/ex-perimetro-normalizado.png" width="250" />
 
+## Conjunto de atributos
+Con esto, el conjunto de atributos utilizado se define como sigue:
+* `m`: Cantidad de puntos en la imagen.
+* `m_C`: Cantidad de puntos en la envoltura convexa.
+* `A_Gamma`: Area dentro del contorno.
+* `hat-A_Gamma`
+* `hat-A_C`
+* `hat-P_Gamma`
+* `hat-P_C`
+* `rho_A`
+* `rho_P`
+* `x`
+* `y`
+* `\C_Gamma`
+* `\C_C`
+* `E`
+* `I`
+* `Theta`
+* `e`
+* `nu_12`
+* `nu_21`
+* `nu_30`
+* `nu_03`
+* `H_1`
+* `H_2`
+* `H_3`
+* `H_4`
+
+<img src="https://github.com/furrutiav/bp-website/blob/master/bp_images/dibujo-rep.png" alt="TODO: Poner esquema acá" width="500"/>
+
 ## BP Clase 1
 
 Los problemas clase 1 traen una mayor dificultad, pues ya no se puede calcular las características como antes, dado que estas pueden no tener sentido.
@@ -215,6 +242,8 @@ Por ultimo, para cada iteración, se define la siguiente característica
 `max_n = max{hat-ell_nj : j en [2n]}`
 
 donde `max_n(E_k)` se interpreta como la proporción mas grande de figuras que posee la celda `E_k` en la iteración `n`.
+
+### Conjunto de caracteristicas
 
 Con esto, el conjunto de características utilizado se define como sigue:
 * `ell_0`: Cantidad de segmentos de la celda.
