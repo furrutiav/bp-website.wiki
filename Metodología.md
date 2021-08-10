@@ -29,15 +29,15 @@ Por esto, se proponen otras nociones de resolución alternativas no implementada
 * Lograr un Out-of-bag score dado por un clasificador Bagging sobre algún umbral fijo. 
 * Determinar que los 12 datos sean linealmente separables. 
 
-# Clases de BP
+# TODO: Diseño de atributos
+
+## Clases de BP
 Para enfrentar los desafíos mencionados, se separan los BP en dos clases, pues estos tendrán distintos diseño de atributos.
 
 * BP clase 0: cada celda se compone de a lo mas un segmento.
 * BP clase 1: no es clase 0.
 
-# TODO: Diseño de atributos
-...
-
+## BP Clase 0
 Se construye manualmente un conjunto de atributos _A_ donde cada atributo es una función que recibe un segmento y entrega un valor numérico.
 
 <img src="https://github.com/furrutiav/bp-website/blob/master/bp_images/dibujo-rep.png" alt="TODO: Poner esquema acá" width="500"/>
@@ -140,3 +140,7 @@ Para una primitiva `p`, se determina normalizando a `p` por la masa (`m`) del se
 Por ejemplo, para el perimetro del contorno normalizado.
 
 <img src="https://github.com/furrutiav/bp-website/blob/master/bp_images/ex-perimetro-normalizado.png" width="250" />
+
+# TODO: Seleccion de atributos
+
+<img src="https://github.com/furrutiav/bp-website/blob/master/bp_images/dibujo-esquema.png" width="800" />
