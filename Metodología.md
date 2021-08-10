@@ -188,6 +188,39 @@ Por ejemplo, para el perimetro del contorno normalizado.
 
 ## BP Clase 1
 
+Los problemas clase 1 traen una mayor dificultad, pues ya no se puede calcular las características como antes, dado que estas pueden no tener sentido.
+
+Sí es posible calcular un vector de características para cada segmento, pero no es directo como volver estas características de la celda. Más aún, no es claro que se puedan encontrar relaciones entre distintos segmentos. 
+
+Codificar todas las posibles relaciones entre segmentos (colinealidad, posición relativa, contención, numerosidad) no es viable, por lo cual hay que aprender estas relaciones. Sin embargo, por la dificultad del problema, solamente se intenta resolver aquellos relacionados con numerosidad, es decir, que se responden con preguntas de cantidad de segmentos de una determinada forma.  
+
+Para esto, cada segmento es aislado de su celda y se calcula su representación a través de atributos (como con los BP de clase 0), luego se generan `F` iteraciones de un clustering jerárquico aglomerativo (ward) con todos los segmentos.
+
+El vector de características de una celda estará dado por la cantidad de segmentos que la celda tenga en uno de los clusters (para cada uno de los `F` clusterings). Esto es, para una celda `E_k`:
+
+`ell_nj(E_k) = |{s en E_k: s es del cluster j en la iteración n}|`
+
+donde `s en E_k` denota que `s` es un segmento en la celda `E_k`. En particular, se define `ell_0(E_k) = |E_k|`.
+
+Estas características deben ser escaladas para el clasificador, para lo cual se dividen en la cantidad de segmentos de la celda, es decir, de la forma
+
+`hat-ell_nj = ell_nj / ell_0`
+
+donde `hat-ell_nj(E_k)` se interpreta como la proporción de figuras de tipo `j` que tiene la celda `E_k` para una iteración `n` fija.
+
+En nuestros experimentos verificamos la importancia de que `F` sea pequeño a modo de evitar overfit por tener demasiados atributos. Se usan `F=3` iteraciones, donde en cada una se agregan `2` clusters mas, i.e. en la iteración `n` hay `2n` clusters.
+
+Por ultimo, para cada iteración, se define la siguiente característica
+
+`max_n = max{hat-ell_nj : j en [2n]}`
+
+donde `max_n(E_k)` se interpreta como la proporción mas grande de figuras que posee la celda `E_k` en la iteración `n`.
+
+Con esto, el conjunto de características utilizado se define como sigue:
+* `ell_0`: Cantidad de segmentos de la celda.
+* `{hat-ell_nj}`: Proporción de figuras de tipo `j` que tiene la celda para una iteración `n`.
+* `{max_n}`: Proporción mas grande de figuras que posee la celda en la iteración `n`
+
 <img src="https://github.com/furrutiav/bp-website/blob/master/bp_images/dibujo-rep-1.png" alt="TODO: Poner esquema acá" width="500"/>
 
 # TODO: Seleccion de atributos
