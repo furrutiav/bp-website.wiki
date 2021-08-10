@@ -184,7 +184,7 @@ Por ejemplo, para el perimetro del contorno normalizado.
 <img src="https://github.com/furrutiav/bp-website/blob/master/bp_images/ex-perimetro-normalizado.png" width="250" />
 
 ## Conjunto de atributos
-Con esto, el conjunto de atributos utilizado se define como sigue:
+Con esto, el conjunto de atributos _A_ utilizado se define como sigue:
 * `m`: Cantidad de puntos en la imagen.
 * `m_C`: Cantidad de puntos en la envoltura convexa.
 * `A_Gamma`: Area dentro del contorno.
@@ -245,7 +245,7 @@ donde `max_n(E_k)` se interpreta como la proporción mas grande de figuras que p
 
 ### Conjunto de caracteristicas
 
-Con esto, el conjunto de características utilizado se define como sigue:
+Con esto, el conjunto de características _L_ utilizado se define como sigue:
 * `ell_0`: Cantidad de segmentos de la celda.
 * `{hat-ell_nj}`: Proporción de figuras de tipo `j` que tiene la celda para una iteración `n`.
 * `{max_n}`: Proporción mas grande de figuras que posee la celda en la iteración `n`
@@ -253,5 +253,14 @@ Con esto, el conjunto de características utilizado se define como sigue:
 <img src="https://github.com/furrutiav/bp-website/blob/master/bp_images/dibujo-rep-1.png" alt="TODO: Poner esquema acá" width="500"/>
 
 # TODO: Seleccion de atributos
+
+La mayoría de los BP solamente se decidirán en base a un par de sus atributos, pero la representacion forma un vector de atributos grande para ser general, por lo cual cada BP tendrá una gran cantidad de atributos redundantes. Para evitar entrenar con estos, se debe aplicar un algoritmo de selección para cada problema individual.
+
+Con esto, cada BP pasa por un algoritmo de selección de atributos, entre los que se prueba K-best (ANOVA F-value) y Lasso. Estos algoritmos buscan un subconjunto de atributos `A_0 subset A` (o `L_0 subset L`) relevantes para la clasificación.
+
+Se observa que ambos métodos son sensibles a la magnitud de cada atributo, por lo que se realiza un escalamiento (robusto) de los datos.
+
+## K-best
+## Lasso
 
 <img src="https://github.com/furrutiav/bp-website/blob/master/bp_images/dibujo-esquema.png" width="800" />
