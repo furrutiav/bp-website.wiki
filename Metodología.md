@@ -30,12 +30,56 @@ Por esto, se proponen otras nociones de resolución alternativas no implementada
 * Determinar que los 12 datos sean linealmente separables. 
 
 # TODO: Diseño de atributos
-
+## Preliminar
+[notacion]
 ## Clases de BP
 Para enfrentar los desafíos mencionados, se separan los BP en dos clases, pues estos tendrán distintos diseño de atributos.
 
 * BP clase 0: cada celda se compone de a lo mas un segmento.
 * BP clase 1: no es clase 0.
+
+Los BP clase 1, ademas de ver propiedades topologicas del segmento, su solucion utiliza relaciones entre figuras (verifican relaciones de colinealidad, posicion relativa, contencion, numerosidad), es por ello que la codificacion de cada BP debe de ser distinta.
+
+La clase 0 puede ser dividida en dos grupos, donde a uno de ellos llamaremos especiales. Se dira que un BP es clase 0 especial si la solucion requiere distinguir mas de una figura sobre el unico segmento.
+
+La clase 1 es una familia mas diversa de problemas, es por esto que se dedicara a resolver una subclase de esta relacionado con numerosidad, i.e. que se responde con preguntas de cantidad de segmentos de una determinada forma. 
+
+Ejemplo de BP Clase 0:
+>![BP063](http://www.foundalis.com/res/bps/bongard/p063.gif)
+<details>
+  <summary>Solución BP063</summary>
+  
+  >Figuras en la izquierda tienen sombreado hacia la derecha, a la derecha tienen sombreado hacia la izquierda.
+  
+</details>
+
+Ejemplo de BP Clase 0 especial:
+>![BP020](http://www.foundalis.com/res/bps/bongard/p020.gif)
+<details>
+  <summary>Solución BP020</summary>
+  
+  >Figuras en la izquierda tienen un punto a cada lado del cuello, a la derecha tienen ambos puntos a un lado del cuello.
+  
+</details>
+
+Ejemplo de BP Clase 1 (numerosidad):
+>![BP021](http://www.foundalis.com/res/bps/bongard/p021.gif)
+<details>
+  <summary>Solución BP021</summary>
+  
+  >Las celdas en la izquierda poseen figuras pequeñas, a la derecha no.
+  
+</details>
+
+Ejemplo de BP Clase 1 (no numerosidad):
+>![BP047](http://www.foundalis.com/res/bps/bongard/p047.gif)
+<details>
+  <summary>Solución BP047</summary>
+  
+  >Las celdas en la izquierda hay triangulos dentro de circulos, a la derecha hay circulos dentro de triangulos.
+  
+</details>
+
 
 ## BP Clase 0
 Se construye manualmente un conjunto de atributos _A_ donde cada atributo es una función que recibe un segmento y entrega un valor numérico.
