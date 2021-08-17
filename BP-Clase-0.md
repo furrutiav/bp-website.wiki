@@ -1,2 +1,1 @@
-# Representacion por atributos
 # Resultados
