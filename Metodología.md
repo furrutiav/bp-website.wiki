@@ -263,7 +263,7 @@ Con esto, el conjunto de características _L_ utilizado se define como sigue:
 
 <img src="https://github.com/furrutiav/bp-website/blob/master/bp_images/dibujo-rep-1.png" alt="TODO: Poner esquema acá" width="500"/>
 
-# TODO: Seleccion de atributos
+# Seleccion de atributos
 
 La mayoría de los BP solamente se decidirán en base a un par de sus atributos, pero la representacion forma un vector de atributos grande para ser general, por lo cual cada BP tendrá una gran cantidad de atributos redundantes. Para evitar entrenar con estos, se debe aplicar un algoritmo de selección para cada problema individual.
 
@@ -271,7 +271,5 @@ Con esto, cada BP pasa por un algoritmo de selección de atributos, entre los qu
 
 Se observa que ambos métodos son sensibles a la magnitud de cada atributo, por lo que se realiza un escalamiento (robusto) de los datos.
 
-## K-best
-## Lasso
-
+# Esquema final
 <img src="https://github.com/furrutiav/bp-website/blob/master/bp_images/dibujo-esquema.png" width="800" />
