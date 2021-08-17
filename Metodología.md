@@ -23,15 +23,18 @@ Sin embargo, uno puede notar que este criterio puede ser innecesariamente estric
 
 Una solución del problema completa es que las figuras de la izquierda son polígonos, y en la derecha no. Sin embargo, si eliminamos el rectángulo (como lo hace nuestro clasificador en la validación), entonces se genera otra solución: Las figuras de la izquierda son triángulos, y en la derecha no. 
 
-En particular, esta segunda solución clasifica al cuadrado al lado derecho erroneamente, por lo que un algoritmo que encuentre este patrón no será considerado una solución, a pesar de que este sea comportamiento sea uno de esperar. 
+En particular, esta segunda solución clasifica al cuadrado al lado derecho erroneamente, por lo que un algoritmo que encuentre este patrón no será considerado una solución, a pesar de que este comportamiento sea uno de esperar. 
 Por esto, se proponen otras nociones de resolución alternativas no implementadas actualmente:
 
 * Lograr un Out-of-bag score dado por un clasificador Bagging sobre algún umbral fijo. 
 * Determinar que los 12 datos sean linealmente separables. 
 
 # TODO: Diseño de atributos
+Esta tarea consiste en transformar la imagen de un BP a una representacion tabulada, tal que cada fila es un vector que captura las propiedades de una celda. Tal como se pudo observar en la seccion de introduccion, la resolucion de cada problema se reduce en buscar la(s) propiedad(es) geometrica(s) de los segmentos de cada celda que hacen comunes a las de un lado, y distintos entre lados. En general, esta manera de encontrar la solucion no es sufiente, pero si en lograr resolver una clase (no pequeña) de problemas. Antes de detallar esto, sera util entender el vocabulario utilizado.
 ## Preliminar
 <img src="https://github.com/furrutiav/bp-website/blob/master/bp_images/dibujo-pre.png" alt="TODO: Poner esquema acá" width="600"/>
+
+Siguiendo la ilustracion de arriba, y como ya se explico antes, un BP se representa por 12 celdas. Cada una de estas celdas tendra un indice (p.ej. E_9 para la novena celda), donde las primera 6 seran del lado izquierdo y las 6 restantes del lado derecho. Cada celda se compone de un fondo (blanco) y un conjunto de segmentos o figuras (en negro), donde un segmento es una componente conexa de lo que no es fondo. Se le llamara elemento a un trozo (importante) del segmento.
 
 ## Clases de BP
 Para enfrentar los desafíos mencionados, se separan los BP en dos clases, pues estos tendrán distintos diseño de atributos.
@@ -39,7 +42,7 @@ Para enfrentar los desafíos mencionados, se separan los BP en dos clases, pues 
 * BP clase 0: cada celda se compone de a lo mas un segmento.
 * BP clase 1: no es clase 0.
 
-Los BP clase 1, ademas de ver propiedades topologicas de cada segmento, su solucion utiliza relaciones entre figuras (como colinealidad, posicion relativa, contencion, numerosidad), es por ello que la codificacion de cada BP debe de ser distinta.
+Los BP clase 1, ademas de ver propiedades topologicas de cada segmento, su solucion utiliza relaciones entre figuras (como colinealidad, posicion relativa, contencion, numerosidad), es por ello que la codificacion entre clases de BP debe de ser distinta.
 
 La clase 0 puede ser dividida en dos grupos, donde a uno de ellos llamaremos especiales. Se dira que un BP es clase 0 especial si la solucion requiere distinguir elementos sobre el unico segmento.
 
@@ -84,7 +87,11 @@ Ejemplo de BP Clase 1 (no numerosidad):
 
 ## BP Clase 0
 
-## Primitivas
+La representacion de una celda debe de capturar propiedades topologicas tanto locales (p.ej. convexidad) como globales (p.ej. posicion relativa a la celda). Cada una de estas propiedades sera determinada por una funcion que recibe un segmento y reduce en un valor numerico la propiedad deseada del segmento. Tal funcion sera nombrada como atributo. En lo que sigue, se definira un conjunto A de atributos general (o funciones que capturan propiedades relevantes).
+
+<img src="https://github.com/furrutiav/bp-website/blob/master/bp_images/dibujo-rep.png" alt="TODO: Poner esquema acá" width="500"/>
+
+### Primitivas
 
 Para generar el vector de atributos de una celda, se utiliza la libreria de procesamiento de imagenes [OpenCV](https://docs.opencv.org/2.4/modules/imgproc/doc/structural_analysis_and_shape_descriptors.html). Las primitivas para calcular los atribtuos son:
 
@@ -98,92 +105,92 @@ Para generar el vector de atributos de una celda, se utiliza la libreria de proc
 * `{nu_ij}`: Momentos invariantes bajo ponderacion y traslacion.
 * `{H_ij}`: Momentos de Hu, [(Hu, 1962)](https://ieeexplore.ieee.org/document/1057692). (Momentos invariantes bajo rotacion, ponderacion y traslacion).
 
-## Atributos con formula
+### Atributos con formula
 
 Aquellos atributos que requieren formula o son primitivas que se le aplican transformaciones, son especificados en lo que sigue:
 
-### Proporción entre areas
+#### Proporción entre areas
 Se define `rho_A` como la razon entre el area dentro del contorno (`A_Gamma`) y el area de la envoltura convexa (`A_C`).
 
 Este atributo permite cuantificar la convexidad de un segmento.
 
 <img src="https://github.com/furrutiav/bp-website/blob/master/bp_images/ex-proporcion-areas.png" width="250" />
 
-### Proporción entre perimetros
+#### Proporción entre perimetros
 Analogamente, se denota por `rho_P` a la razón entre el perimetro del contorno (`P_Gamma`) y el perimetro de la envoltura convexa (`P_C`).
 
 Este atributo permite cuantificar la suavidad del contorno de un segmento.
 
 <img src="https://github.com/furrutiav/bp-website/blob/master/bp_images/ex-proporcion-perimetros.png" width="250" />
 
-### Circularidad del contorno
+#### Circularidad del contorno
 Su formula se puede encontrar en [Circularity index](https://doi.org/10.1016/j.patcog.2006.10.020)
 
 Tal como lo dice su nombre, permite cuantificar la circularidad del contorno. En particular, cuan circular es el segmento.
 
 <img src="https://github.com/furrutiav/bp-website/blob/master/bp_images/ex-circularidad-contorno.png" width="250" />
 
-### Circularidad de la envoltura convexa
+#### Circularidad de la envoltura convexa
 Esta vez, permite cuantificar la circularidad de la envoltura convexa. Se puede interpretar como la circularidad global del segmento.
 
 <img src="https://github.com/furrutiav/bp-website/blob/master/bp_images/ex-circularidad-envoltura-convexa.png" width="250" />
 
-### Elipticidad
+#### Elipticidad
 Su formula se puede encontrar en [Shape ellipticity from Hu moment invariants](https://doi.org/10.1016/j.amc.2013.10.062).
 
 Este atributo evalua cuanto difiere un segmento de una elipse.
 
 <img src="https://github.com/furrutiav/bp-website/blob/master/bp_images/ex-elipticidad.png" width="250" />
 
-### Excentricidad
+#### Excentricidad
 Se determina por `sqrt(1-L2/L1)`, donde L1 y L2 son los valores propios de la matriz de convarianza (del segmento).
 
 La excentricidad mide como es de alargado un segmento.
 
 <img src="https://github.com/furrutiav/bp-website/blob/master/bp_images/ex-excentricidad.png" width="250" />
 
-### Orientación
+#### Orientación
 Se define por `Theta = 1/2 arctan(2 mu_11 / (mu_20 - mu_02)`
 
 <img src="https://github.com/furrutiav/bp-website/blob/master/bp_images/ex-orientacion.png" width="250" />
 
-### Inclinación
+#### Inclinación
 Se define `I` como la razón entre los momentos `nu_20` y `nu_02`
 
 Con alguno experimentos encontramos que este atributo permite cuantificar la inclinación (del segmento).
 
 <img src="https://github.com/furrutiav/bp-website/blob/master/bp_images/ex-inclinacion.png" width="250" />
 
-### Centroide
+#### Centroide
 Se define `(x, y)` por el centro en cada eje, donde `x = M_10/M_00` e `y = M_01/M_00`.
 
 Este se interpreta como el centro de masa de la imagen.
 
 <img src="https://github.com/furrutiav/bp-website/blob/master/bp_images/ex-centroide.png" width="250" />
 
-### Centralidad
+#### Centralidad
 Se caracteriza por los momentos `(nu_12, nu_21)`, donde el par indica la centralidad del segmento en cada eje.
 
 <img src="https://github.com/furrutiav/bp-website/blob/master/bp_images/ex-centralidad.png" width="250" />
 
-### Asimetría
+#### Asimetría
 Se caracteriza por los momentos `(nu_30, nu_03)`, donde el par indica la asimetría del segmento en cada eje.
 
 <img src="https://github.com/furrutiav/bp-website/blob/master/bp_images/ex-asimetria.png" width="250" />
 
-### Cantidad de puntos en la envoltura convexa
+#### Cantidad de puntos en la envoltura convexa
 Se determinar por el cardinal del conjunto de puntos que definen la envoltura convexa del segmento.
 
 <img src="https://github.com/furrutiav/bp-website/blob/master/bp_images/ex-cardinal-envoltura-convexa.png" width="250" />
 
-### Normalización de una primitiva
+#### Normalización de una primitiva
 Para una primitiva `p`, se determina normalizando a `p` por la masa (`m`) del segmento.
 
 Por ejemplo, para el perimetro del contorno normalizado.
 
 <img src="https://github.com/furrutiav/bp-website/blob/master/bp_images/ex-perimetro-normalizado.png" width="250" />
 
-## Conjunto de atributos
+### Conjunto de atributos
 Con esto, el conjunto de atributos _A_ utilizado se define como sigue:
 * `m`: Cantidad de puntos en la imagen.
 * `m_C`: Cantidad de puntos en la envoltura convexa.
@@ -211,17 +218,21 @@ Con esto, el conjunto de atributos _A_ utilizado se define como sigue:
 * `H_3`
 * `H_4`
 
-<img src="https://github.com/furrutiav/bp-website/blob/master/bp_images/dibujo-rep.png" alt="TODO: Poner esquema acá" width="500"/>
-
 ## BP Clase 1
 
-Los problemas clase 1 traen una mayor dificultad, pues ya no se puede calcular las características como antes, dado que estas pueden no tener sentido.
+Los problemas clase 1 traen una mayor dificultad, pues ya no se puede calcular las características como antes, dado que estas pueden no tener sentido. 
 
-Sí es posible calcular un vector de características para cada segmento, pero no es directo como volver estas características de la celda. Más aún, no es claro que se puedan encontrar relaciones entre distintos segmentos. 
+Sí es posible calcular un vector de características para cada segmento, pero no es directo como volver estas características de la celda. 
 
-Codificar todas las posibles relaciones entre segmentos (colinealidad, posición relativa, contención, numerosidad) no es viable, por lo cual hay que aprender estas relaciones. Sin embargo, por la dificultad del problema, solamente se intenta resolver aquellos relacionados con numerosidad, es decir, que se responden con preguntas de cantidad de segmentos de una determinada forma.  
+Más aún, no es claro que se puedan encontrar relaciones entre distintos segmentos. 
 
-Para esto, cada segmento es aislado de su celda y se calcula su representación a través de atributos (como con los BP de clase 0), luego se generan `F` iteraciones de un clustering jerárquico aglomerativo (ward) con todos los segmentos.
+Dada estas dificultades, y como ya fue mencionado en la subseccion de tipos de BP, se definira una representacion que capture solo propidades relacionadas a la numerosidad.
+
+En general, un problema basado en numerosidad cuenta la cantidad de figuras de un tipo versus las de otro que tiene una celda o que solo esta presente en un lado del BP. En otros casos, basta solo contar la cantidad de figuras que existen entre celdas de cada lado del BP.
+
+Esto motiva resolver el problema de conteo de tipos de segmentos con la tecnica de clustering. En particular, como se trata de distinguir entre tipos (p.ej. cuadrados de circulos, y los ultimos de aquellos rellenos o no), se utiliza un clustering jerarquico aglomerativo (HC).
+
+Para esto, cada segmento es aislado de su celda y se calcula su representación a través de atributos (como con los BP de clase 0), luego se generan `F` iteraciones de un clustering HC (ward) con todos los segmentos.
 
 El vector de características de una celda estará dado por la cantidad de segmentos que la celda tenga en uno de los clusters (para cada uno de los `F` clusterings). Esto es, para una celda `E_k`:
 
