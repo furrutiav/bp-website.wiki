@@ -30,7 +30,7 @@ Por esto, se proponen otras nociones de resolución alternativas no implementada
 * Determinar que los 12 datos sean linealmente separables. 
 
 # TODO: Diseño de atributos
-Esta tarea consiste en transformar la imagen de un BP a una representacion tabulada, tal que cada fila es un vector que captura las propiedades de una celda. Tal como se pudo observar en la seccion de introduccion, la resolucion de cada problema se reduce en buscar la(s) propiedad(es) geometrica(s) de los segmentos de cada celda que hacen comunes a las de un lado, y distintos entre lados. En general, esta manera de encontrar la solucion no es sufiente, pero si en lograr resolver una clase (no pequeña) de problemas. Antes de detallar esto, sera util entender el vocabulario utilizado.
+Esta tarea consiste en transformar la imagen de un BP a una representacion tabulada, tal que cada fila es un vector que captura las propiedades de una celda. Tal como se pudo observar en la seccion de introduccion, la resolucion de cada problema se reduce en buscar la(s) propiedad(es) geometrica(s) de los segmentos de cada celda que hacen comunes a las de un lado, y distintos entre lados. En general, esta manera de encontrar la solucion no es sufiente, logrando resolver una clase bastante pequeña de problemas. Antes de detallar esto, sera util entender el vocabulario utilizado.
 ## Preliminar
 <img src="https://github.com/furrutiav/bp-website/blob/master/bp_images/dibujo-pre.png" alt="TODO: Poner esquema acá" width="600"/>
 
