@@ -30,7 +30,7 @@ La idea es encontrar en las celdas de E_LEFT un patrón común que no cumpla nin
   
 </details>
 
-En el índice de Foundalis hay más de 394 problemas de dificultad creciente, con patrones difíciles de encontrar.
+En el índice de Foundalis hay más de 394 problemas de dificultad creciente, con patrones difíciles de encontrar. Para este trabajo, se pondra atencion en los primeros 100 de estos problemas; originalmente propuestos como test para algoritmos de reconocimiento de patrones complejos en imagenes (ver apendice 3, del libro "Reconocimiento de Patrones" de M. Bongard).
 
 ## Validez de un BP
 
