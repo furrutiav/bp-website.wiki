@@ -44,10 +44,10 @@ Para enfrentar los desafíos mencionados, se separan los BP en dos clases, pues 
 
 Los BP clase 1, ademas de ver propiedades topologicas de cada segmento, su solucion utiliza relaciones entre figuras (como colinealidad, posicion relativa, contencion, numerosidad), es por ello que la codificacion entre clases de BP debe de ser distinta.
 
-La clase 0 puede ser dividida en dos grupos, donde a uno de ellos llamaremos especiales. Se dira que un BP es clase 0 especial si la solucion requiere distinguir elementos sobre el unico segmento.
+La clase 0 puede ser dividida en dos grupos, donde a uno de ellos llamaremos especiales (denotados con un asterisco, p.ej. BP069*). Se dira que un BP es clase 0 especial si la solucion requiere distinguir elementos sobre el unico segmento.
 
 La clase 1 es una familia mas diversa de problemas, es por esto que se dedicara a resolver una subclase de esta relacionado con numerosidad, i.e. que se responde con preguntas de cantidad de segmentos de una determinada forma. 
-
+### Ejemplos
 Ejemplo de BP Clase 0:
 >![BP063](http://www.foundalis.com/res/bps/bongard/p063.gif)
 <details>
@@ -84,6 +84,8 @@ Ejemplo de BP Clase 1 (no numerosidad):
   
 </details>
 
+### Tabla de clases de BP
+<img src="https://github.com/furrutiav/bp-website/blob/master/bp_images/tab0.png" width="600"/>
 
 ## BP Clase 0
 
